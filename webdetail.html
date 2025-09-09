@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+        body {
+      background-color: #F7FAFC;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+
+    }
+
+    .header {
+      border-bottom: 1px solid #e5e5e5;
+      padding: 10px 0;
+      background: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo span {
+      font-size: 20px;
+      font-weight: bold;
+      color: #3b82f6;
+    }
+
+    .search-bar {
+      display: flex;
+      flex: 1;
+      max-width: 500px;
+      border: 1px solid #3b82f6;
+      border-radius: 6px;
+      overflow: hidden;
+      min-width: 200px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      outline: none;
+    }
+
+    .search-bar select {
+      border: none;
+      padding: 8px 10px;
+      border-left: 1px solid #ccc;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .search-bar button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .search-bar button:hover {
+      background: #2563eb;
+    }
+
+    .icons {
+      display: flex;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      color: gray;
+      text-align: center;
+    }
+
+    .icon img {
+      width: 20px;
+      height: 20px;
+      margin-bottom: 4px;
+      object-fit: contain;
+    }
+
+
+    @media (max-width: 992px) {
+      .search-bar {
+        max-width: 350px;
+      }
+
+      .icons {
+        gap: 12px;
+      }
+    }
+
+
+    @media (max-width: 768px) {
+      .container {
+        flex-wrap: nowrap;
+        gap: 10px;
+      }
+
+
+      .icons .profile,
+      .icons .message,
+      .icons .orders {
+        display: none;
+      }
+
+      .search-bar {
+        max-width: 100%;
+        flex: 1;
+      }
+    }
+
+
+    @media (max-width: 480px) {
+      .logo span {
+        font-size: 16px;
+      }
+
+      .search-bar select {
+        display: none;
+      }
+
+      .search-bar button {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+    }
+
+    .fancy-navbar {
+      background: linear-gradient(135deg, #007bff, #6610f2);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .fancy-navbar .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .fancy-navbar .nav-link:hover {
+      color: #ffdd57 !important;
+      transform: translateY(-2px);
+    }
+
+    .dropdown-menu {
+      min-width: 180px;
+    }
+
+    .dropdown-item:hover {
+      background: #f8f9fa;
+      color: #007bff !important;
+      border-radius: 5px;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+      padding: 12px 20px;
+      background: #f9fafb;
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .breadcrumb a {
+      text-decoration: none;
+      color: #3b82f6;
+      transition: color 0.2s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: #7c8084;
+      font-size: 14px;
+    }
+
+    .breadcrumb .separator {
+      color: #9ca3af;
+    }
+
+
+    @media (max-width: 768px) {
+      .breadcrumb {
+        font-size: 13px;
+        padding: 10px 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .breadcrumb {
+        font-size: 12px;
+        padding: 8px 12px;
+        gap: 3px;
+      }
+
+      .breadcrumb a span {
+        display: inline-block;
+        max-width: 80px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .product-img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: contain;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    .thumbnail-img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .thumbnail-img:hover {
+      border-color: #007bff;
+      transform: scale(1.05);
+    }
+
+    .price-box {
+      background: #fce7e7;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .price-box strong {
+      color: #d9534f;
+      font-size: 1.2rem;
+    }
+
+    .supplier-box {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 15px;
+    }
+
+    .btn-inquiry {
+      background: #007bff;
+      color: #fff;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .rating i {
+      color: orange;
+    }
+
+    .tab-content-box {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .features-list li {
+      margin-bottom: 5px;
+    }
+
+    .features-list i {
+      color: #28a745;
+      margin-right: 8px;
+    }
+
+    .sidebar-box {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-item img {
+      width: 55px;
+      height: 55px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-right: 10px;
+      border: 1px solid #ddd;
+    }
+
+    .sidebar-item h6 {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .sidebar-item span {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .discount-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #2684ff, #0057e7);
+      padding: 30px 40px;
+      border-radius: 8px;
+      color: white;
+      margin: 20px 45px 20px 45px;
+    }
+
+    .discount-text h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .discount-text p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .discount-button button {
+      background: orange;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .discount-button button:hover {
+      background: darkorange;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      max-width: 250px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, #ac0808, #a7310e);
+    }
+
+    .btn-add:hover {
+      background: #9b0d0d;
+      transform: translateY(-2px);
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #2c7f2f, #2e7d32);
+    }
+
+    .btn-save:hover {
+      background: #1b5e20;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 600px) {
+      .buttons {
+        align-items: center;
+        gap: 10px;
+      }
+
+      button {
+        width: 40%;
+        max-width: none;
+        font-size: 15px;
+        padding: 10px 15px;
+      }
+    }
+
+.product-tabs {
+  background: #ffffff;
+  border-bottom: 1px solid #ddd;
+}
+
+.product-tabs .nav-link {
+  color: #000000;
+  font-weight: 500;
+  padding: 10px 18px;
+  transition: all 0.3s ease;
+}
+
+.product-tabs .nav-link.active {
+  border-bottom: 3px solid #007bff;
+  color: #007bff;
+}
+
+.product-tabs .nav-link:hover {
+  color: #0056b3;
+}
+
+@media (max-width: 600px) {
+  #productTabs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  #productTabs .nav-item {
+    flex: 1 1 50%;
+    text-align: center;
+  }
+
+  #productTabs .nav-link {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px;
+    border-radius: 0 !important;
+    white-space: normal;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <img src="./images/logo-symbol.png" alt="Logo">
+        <span>Brand</span>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search">
+        <select>
+          <option>All category</option>
+          <option>Electronics</option>
+          <option>Fashion</option>
+        </select>
+        <button>Search</button>
+      </div>
+
+      <div class="icons">
+        <div class="icon profile">
+          <img src="./images/Profile.png" alt="Profile">
+          <span>Profile</span>
+        </div>
+        <div class="icon message">
+          <img src="./images/Message.png" alt="Message">
+          <span>Message</span>
+        </div>
+        <div class="icon orders">
+          <img src="./images/Orders.png" alt="Orders">
+          <span>Orders</span>
+        </div>
+        <div class="icon cart">
+          <a href="mycart.html"><img src="./images/My Cart.png" alt="My Cart"></a>
+
+          <span>My cart</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg navbar-dark px-3 fancy-navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand d-lg-none fw-bold text-white" href="#">&#9776; Menu</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavbar"
+        aria-controls="topNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="topNavbar">
+
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#">All category</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Hot offers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Gift boxes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Menu item</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="helpDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Help
+            </a>
+            <ul class="dropdown-menu shadow border-0 rounded-3" aria-labelledby="helpDropdown">
+              <li><a class="dropdown-item" href="#">FAQ</a></li>
+              <li><a class="dropdown-item" href="#">Contact Support</a></li>
+            </ul>
+          </li>
+        </ul>
+
+
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              🌐 English, USD
+            </a>
+            <ul class="dropdown-menu shadow border-0 rounded-3" aria-labelledby="langDropdown">
+              <li><a class="dropdown-item" href="#">🇫🇷 French</a></li>
+              <li><a class="dropdown-item" href="#">🇸🇦 Arabic</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown d-flex align-items-center">
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="shipDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              🚚 Ship to
+            </a>
+            <ul class="dropdown-menu shadow border-0 rounded-3" aria-labelledby="shipDropdown">
+              <li><a class="dropdown-item" href="#">🇩🇪 Germany</a></li>
+              <li><a class="dropdown-item" href="#">🇺🇸 USA</a></li>
+              <li><a class="dropdown-item" href="#">🇬🇧 UK</a></li>
+            </ul>
+            <img src="./images/icon.png" alt="Germany" class="ms-2" style="width:22px; height:auto;">
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="breadcrumb">
+    <a href="#"><span>Home</span></a>
+    <span class="separator">›</span>
+    <a href="#"><span>Clothings</span></a>
+    <span class="separator">›</span>
+    <a href="#"><span>Men’s wear</span></a>
+    <span class="separator">›</span>
+    <a href="#"><span>Summer clothing</span></a>
+  </div>
+
+<main class="container py-4">
+  <div class="row g-4">
+
+    <div class="col-md-4 text-center">
+      <img id="product-image" src="./images/image 33.jpg" alt="iPhone 11 Pro" class="product-img mb-3">
+
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <img src="./images/91.jpg" data-large="./images/91.jpg" class="thumbnail-img" onclick="changeImage(this)">
+        <img src="./images/image 33.jpg" data-large="./images/image 33.jpg" class="thumbnail-img" onclick="changeImage(this)">
+        <img src="./images/92.jpg" data-large="./images/92.jpg" class="thumbnail-img" onclick="changeImage(this)">
+        <img src="./images/90.jpg" data-large="./images/90.jpg" class="thumbnail-img" onclick="changeImage(this)">
+      </div>
+      </div>
+
+      <div class="col-md-5">
+        <p class="text-success mb-1"><i><i class="fa-solid fa-check"></i></i> In stock</p>
+      <h2 id="product-name">Apple iPhone 11 Pro 64GB/256GB/512GB Smartphone</h2>
+      <div class="d-flex align-items-center mb-2">
+          <span class="rating me-2"><i class="fa-solid fa-star"></i></span>
+          <span class="fw-bold me-2">9.3</span>
+          <span class="text-muted">1,200 reviews • 5,000+ sold</span>
+        </div>
+
+<div class="d-flex gap-2 mb-3">
+  <div class="price-box text-center border rounded p-2">
+    <strong id="product-price" data-price="699">$699.00</strong><br>
+    <small>1–10 pcs</small>
+  </div>
+  <div class="price-box text-center border rounded p-2">
+    <strong>$680.00</strong><br>
+    <small>11–50 pcs</small>
+  </div>
+  <div class="price-box text-center border rounded p-2">
+    <strong>$650.00</strong><br>
+    <small>50+ pcs</small>
+  </div>
+</div>
+
+<table class="table table-sm table-bordered">
+  <tbody>
+    <tr>
+      <td><strong>Price:</strong></td>
+      <td>Negotiable</td>
+    </tr>
+    <tr>
+      <td><strong>Model:</strong></td>
+      <td>iPhone 11 Pro</td>
+    </tr>
+    <tr>
+      <td><strong>Storage:</strong></td>
+      <td>64GB / 256GB / 512GB</td>
+    </tr>
+    <tr>
+      <td><strong>Display:</strong></td>
+      <td>5.8-inch Super Retina XDR</td>
+    </tr>
+    <tr>
+      <td><strong>Camera:</strong></td>
+      <td>Triple 12MP Ultra Wide, Wide & Telephoto</td>
+    </tr>
+    <tr>
+      <td><strong>Protection:</strong></td>
+      <td>AppleCare / Refund Policy</td>
+    </tr>
+    <tr>
+      <td><strong>Warranty:</strong></td>
+      <td>1 Year Apple Warranty</td>
+    </tr>
+  </tbody>
+</table>
+
+
+      <div class="buttons">
+    <button class="btn-add" onclick="addToCart()">Add to Cart</button>
+    <button class="btn-save" onclick="saveForLater()">Save for Later</button>
+</div>
+
+    </div>
+
+  
+
+
+
+  <div class="col-md-3">
+        <div class="supplier-box" style="border: 2px solid rgb(211, 209, 209);">
+          <h6><span class="badge bg-secondary">R</span> Supplier</h6>
+          <p class="mb-1">Guanjoi Trading LLC</p>
+          <p class="mb-1"><i class="fa-solid fa-location-dot"></i> Germany, Berlin</p>
+          <p class="mb-1 text-success"><i class="fa-solid fa-check"></i> Verified Seller</p>
+          <p class="mb-1"><i class="fa-solid fa-globe"></i> Worldwide shipping</p>
+
+          <button class="btn btn-inquiry">Send inquiry</button>
+          <button class="btn btn-outline-secondary w-100 mt-2">Seller's profile</button>
+
+
+        </div>
+      </div>
+    </div>
+</main>
+
+
+  <div class="container py-4">
+    <div class="row g-4">
+
+      <div class="col-lg-8">
+
+   <ul class="nav nav-tabs product-tabs" id="productTabs" role="tablist">
+  <li class="nav-item">
+    <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button">
+      Description
+    </button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button">
+      Reviews
+    </button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" id="shipping-tab" data-bs-toggle="tab" data-bs-target="#shipping" type="button">
+      Shipping
+    </button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" id="seller-tab" data-bs-toggle="tab" data-bs-target="#seller" type="button">
+      About seller
+    </button>
+  </li>
+</ul>
+
+
+
+        <div class="tab-content-box mt-3 tab-content">
+
+          <div class="tab-pane fade show active" id="desc" role="tabpanel">
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+              dolore magna aliqua.
+              Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+              consequat.
+            </p>
+            <p>
+              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+              Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+
+
+            <table class="table table-bordered mt-3">
+              <tbody>
+                <tr>
+                  <td><strong>Model</strong></td>
+                  <td>#8786867</td>
+                </tr>
+                <tr>
+                  <td><strong>Style</strong></td>
+                  <td>Classic style</td>
+                </tr>
+                <tr>
+                  <td><strong>Certificate</strong></td>
+                  <td>ISO-898921212</td>
+                </tr>
+                <tr>
+                  <td><strong>Size</strong></td>
+                  <td>34mm x 450mm x 19mm</td>
+                </tr>
+                <tr>
+                  <td><strong>Memory</strong></td>
+                  <td>36GB RAM</td>
+                </tr>
+              </tbody>
+            </table>
+
+
+            <ul class="features-list list-unstyled">
+              <li><i class="fa-solid fa-check"></i> Some great feature name here</li>
+              <li><i class="fa-solid fa-check"></i> Lorem ipsum dolor sit amet, consectetur</li>
+              <li><i class="fa-solid fa-check"></i> Duis aute irure dolor in reprehenderit</li>
+              <li><i class="fa-solid fa-check"></i> Some great feature name here</li>
+            </ul>
+          </div>
+
+
+          <div class="tab-pane fade" id="reviews" role="tabpanel">
+            <p>⭐ 4.8 average rating from 1200+ buyers.</p>
+            <p>Customer reviews will appear here.</p>
+          </div>
+
+
+          <div class="tab-pane fade" id="shipping" role="tabpanel">
+            <p>Ships worldwide within 5-7 business days.</p>
+          </div>
+
+
+          <div class="tab-pane fade" id="seller" role="tabpanel">
+            <p>Seller information and company details here.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="sidebar-box">
+          <h6 class="mb-3">You may like</h6>
+
+          <div class="sidebar-item">
+            <img src="./images/12.jpg" alt="iPhone">
+            <div>
+              <h6>iPhone 12 Pro Max</h6>
+              <span>$699.00 - $999.00</span>
+            </div>
+          </div>
+
+          <div class="sidebar-item">
+            <img src="./images/2.jpg" alt="AirPods">
+            <div>
+              <h6>Apple AirPods Pro 2nd Gen</h6>
+              <span>$199.00 - $249.00</span>
+            </div>
+          </div>
+
+          <div class="sidebar-item">
+            <img src="./images/8.jpg" alt="Apple Watch">
+            <div>
+              <h6>Apple Watch Series 8</h6>
+              <span>$349.00 - $499.00</span>
+            </div>
+          </div>
+
+          <div class="sidebar-item">
+            <img src="./images/ch.jpg" alt="Charger">
+            <div>
+              <h6>MagSafe Wireless Charger</h6>
+              <span>$29.00 - $59.00</span>
+            </div>
+          </div>
+
+          <div class="sidebar-item">
+            <img src="./images/si.jpg" alt="Case">
+            <div>
+              <h6>iPhone 11 Pro Silicone Case</h6>
+              <span>$19.00 - $39.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="discount-banner">
+    <div class="discount-text">
+      <h2>Super discount on more than 100 USD</h2>
+      <p>Have you ever finally just write dummy info</p>
+    </div>
+    <div class="discount-button">
+      <button>Shop now</button>
+        
+    </div>
+  </div>
+
+  <footer class="py-2 py-md-2 mt-0 ">
+    <div class="container py-4 py-md-5 px-4 px-md-3 text-body-secondary">
+      <div class="row">
+
+        <div class="col-lg-3 mb-3">
+          <a href="#" class="d-inline-flex align-items-center mb-2 text-decoration-none">
+            <img src="./images/logo-colored.png" alt="Brand Logo" style="width:130px; margin-right:8px;">
+          </a>
+          <p>Best information about the company goes here but now lorem ipsum is</p>
+          <div class="d-flex gap-3">
+            <a href="#"><img src="./images/facebook.png" alt="Facebook" style="width:24px;"></a>
+            <a href="#"><img src="./images/twitter.png" alt="Twitter" style="width:24px;"></a>
+            <a href="#"><img src="./images/linkedin.png" alt="LinkedIn" style="width:24px;"></a>
+            <a href="#"><img src="./images/instagram.png" alt="Instagram" style="width:24px;"></a>
+            <a href="#"><img src="./images/youtube.png" alt="YouTube" style="width:24px;"></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2 mb-3">
+          <h6 class="fw-bold text-dark">About</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">About Us</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Find store</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Categories</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Blogs</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2 mb-3">
+          <h6 class="fw-bold text-dark">Partnership</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">About Us</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Find store</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Categories</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Blogs</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2 mb-3">
+          <h6 class="fw-bold text-dark">Information</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Help Center</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Money Refund</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Shipping</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Contact us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2 mb-3">
+          <h6 class="fw-bold text-dark">For users</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Login</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Register</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Settings</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">My Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-1 mb-3">
+          <h6 class="fw-bold">Get app</h6>
+          <a href="#"><img src="./images/appstore.png" alt="App Store" style="width:110px; margin-bottom:8px;"></a>
+          <a href="#"><img src="./images/googleplay.png" alt="Google Play" style="width:110px;"></a>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="border-top pt-3 mt-4" style="background-color: #EFF2F4;">
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <p class="mb-0 px-5 pb-3 text-muted align-items-center">© 2023 Ecommerce.</p>
+        <div class="d-flex align-items-center mt-2 mt-sm-0 pb-3" style="padding-right: 50px;">
+          <img src="./images/i3.png" alt="US Flag" style="width:20px; margin-right:5px;">
+          <select style="border:none; background:transparent;">
+            <option>English</option>
+            <option>Español</option>
+          </select>
+        </div>
+      </div>
+    </div>
+        
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function changeImage(imgElement) {
+
+      const newSrc = imgElement.getAttribute("data-large");
+      document.getElementById("product-image").src = newSrc;
+    }
+
+  </script>
+
+
+  <script>
+    const product = {
+      id: 1,
+      name: "Apple iPhone 11 Pro",
+      price: 699,
+      img: "./images/image 33.jpg",
+      qty: 1
+    };
+
+    function addToCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let found = cart.find(p => p.id === product.id);
+      if(found) {
+        found.qty++;
+      } else {
+        cart.push({...product});
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Added to Cart ✅");
+    }
+
+    function saveForLater() {
+      let save = JSON.parse(localStorage.getItem("save")) || [];
+      if(!save.find(p => p.id === product.id)) {
+        save.push({...product});
+      }
+      localStorage.setItem("save", JSON.stringify(save));
+      alert("Saved for Later 💾");
+    }
+  </script>
+</body>
+</html>

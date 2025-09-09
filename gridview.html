@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecommerce Web Design(Community)</title>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+  <style>
+  
+    body {
+      background-color: #F7FAFC;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+   
+    .header {
+      border-bottom: 1px solid #e5e5e5;
+      padding: 10px 0;
+      background: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo span {
+      font-size: 20px;
+      font-weight: bold;
+      color: #3b82f6;
+    }
+
+    .search-bar {
+      display: flex;
+      flex: 1;
+      max-width: 500px;
+      border: 1px solid #3b82f6;
+      border-radius: 6px;
+      overflow: hidden;
+      min-width: 200px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      outline: none;
+    }
+
+    .search-bar select {
+      border: none;
+      padding: 8px 10px;
+      border-left: 1px solid #ccc;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .search-bar button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .search-bar button:hover {
+      background: #2563eb;
+    }
+
+  
+    .icons {
+      display: flex;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      color: gray;
+      text-align: center;
+    }
+
+    .icon img {
+      width: 20px;
+      height: 20px;
+      margin-bottom: 4px;
+      object-fit: contain;
+    }
+
+   
+    @media (max-width: 992px) {
+      .search-bar {
+        max-width: 350px;
+      }
+
+      .icons {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-wrap: nowrap;
+        gap: 10px;
+      }
+
+      .icons .profile,
+      .icons .message,
+      .icons .orders {
+        display: none;
+      }
+
+      .search-bar {
+        max-width: 100%;
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo span {
+        font-size: 16px;
+      }
+
+      .search-bar select {
+        display: none;
+      }
+
+      .search-bar button {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+    }
+
+
+    .breadcrumb {
+      font-size: 14px;
+      padding: 12px 20px;
+      background: #f9fafb;
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .breadcrumb a {
+      text-decoration: none;
+      color: #3b82f6;
+      transition: color 0.2s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: #7c8084;
+      font-size: 14px;
+    }
+
+    .breadcrumb .separator {
+      color: #9ca3af;
+    }
+
+    @media (max-width: 768px) {
+      .breadcrumb {
+        font-size: 13px;
+        padding: 10px 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .breadcrumb {
+        font-size: 12px;
+        padding: 8px 12px;
+        gap: 3px;
+      }
+
+      .breadcrumb a span {
+        display: inline-block;
+        max-width: 80px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+  
+    @media (max-width: 991px) {
+      #filterSidebar {
+        width: 280px;
+      }
+    }
+
+    @media (min-width: 992px) {
+      #filterSidebar {
+        display: block !important;
+        position: relative !important;
+        transform: none !important;
+        visibility: visible !important;
+        width: 240px;
+        flex-shrink: 0;
+        background: #F7FAFC;
+        min-height: 100vh;
+      }
+
+      #filterSidebar .offcanvas-body {
+        padding: 15px;
+      }
+
+      #filterSidebar .offcanvas-header {
+        display: none !important;
+      }
+    }
+
+  
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 992px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 980px;
+        margin: 0 auto;
+        gap: 18px;
+      }
+
+      .products-grid .product-card {
+        max-width: 520px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+
+  
+    @media (max-width: 576px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+     
+        margin: 0 auto;
+        padding-left: 8px;
+        padding-right: 8px;
+        gap: 14px;
+        justify-items: center;
+      }
+
+      .products-grid .product-card {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      .products-grid .product-card img {
+        height: auto;
+        max-height: 200px;
+        width: 100%;
+        object-fit: contain;
+        display: block;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .products-grid {
+        max-width: 360px;
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+
+      .products-grid .product-card {
+        max-width: 100%;
+      }
+    }
+
+
+    @media (max-width: 768px) {
+      .btn-filter {
+        position: fixed;
+        top: 125px;
+        right: 15px;
+        z-index: 9999;
+        padding: 8px 10px;
+        border-radius: 5px;
+        background: #ffffff;
+        color: #716d6d;
+        border: 1px solid #6d6767;
+
+        font-size: 18px;
+      }
+
+      .btn-filter i {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+
+<body p-4>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <img src="./images/logo-symbol.png" alt="Logo">
+        <span>Brand</span>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search">
+        <select>
+          <option>All category</option>
+          <option>Electronics</option>
+          <option>Fashion</option>
+        </select>
+        <button>Search</button>
+      </div>
+
+      <div class="icons">
+        <div class="icon profile">
+          <img src="./images/Profile.png" alt="Profile">
+          <span>Profile</span>
+        </div>
+        <div class="icon message">
+          <img src="./images/Message.png" alt="Message">
+          <span>Message</span>
+        </div>
+        <div class="icon orders">
+          <img src="./images/Orders.png" alt="Orders">
+          <span>Orders</span>
+        </div>
+        <div class="icon cart">
+          <a href="./mycart.html"> <img src="./images/My Cart.png" alt="My Cart"></a>
+
+          <span>My cart</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg navbar-dark px-3 fancy-navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand d-lg-none fw-bold text-white" href="#">Menu</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavbar"
+        aria-controls="topNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="topNavbar">
+
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#">All category</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Hot offers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Gift boxes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Menu item</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="helpDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Help
+            </a>
+            <ul class="dropdown-menu shadow border-0 rounded-3" aria-labelledby="helpDropdown">
+              <li><a class="dropdown-item" href="#">FAQ</a></li>
+              <li><a class="dropdown-item" href="#">Contact Support</a></li>
+            </ul>
+          </li>
+        </ul>
+
+
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              🌐 English, USD
+            </a>
+            <ul class="dropdown-menu shadow border-0 rounded-3" aria-labelledby="langDropdown">
+              <li><a class="dropdown-item" href="#">🇫🇷 French</a></li>
+              <li><a class="dropdown-item" href="#">🇸🇦 Arabic</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown d-flex align-items-center">
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="shipDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              🚚 Ship to
+            </a>
+            <ul class="dropdown-menu shadow border-0 rounded-3" aria-labelledby="shipDropdown">
+              <li><a class="dropdown-item" href="#">🇩🇪 Germany</a></li>
+              <li><a class="dropdown-item" href="#">🇺🇸 USA</a></li>
+              <li><a class="dropdown-item" href="#">🇬🇧 UK</a></li>
+            </ul>
+            <img src="./images/icon.png" alt="Germany" class="ms-2" style="width:22px; height:auto;">
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="breadcrumb">
+    <a href="#"><span>Home</span></a>
+    <span class="separator">›</span>
+    <a href="#"><span>Clothings</span></a>
+    <span class="separator">›</span>
+    <a href="#"><span>Men’s wear</span></a>
+    <span class="separator">›</span>
+    <a href="#"><span>Summer clothing</span></a>
+  </div>
+
+
+  <div style="display: flex; gap: 20px;">
+
+    <section style="padding-left: 75px; ">
+
+      <ul class="list-unstyled ps-0">
+
+        <li class="mb-1">
+          <button class="btn btn-primary d-lg-none mb-3 btn-filter" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#filterSidebar">
+            <i class="fas fa-filter"></i> Filters
+          </button>
+
+          <div class="offcanvas offcanvas-start d-lg-block" tabindex="-1" id="filterSidebar">
+            <div class="offcanvas-header d-lg-none">
+              <h5 class="offcanvas-title">Filters</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body">
+              <ul class="list-unstyled ps-0">
+                <li class="mb-1">
+                  <button class="filter-btn align-items-center rounded collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#category-collapse" aria-expanded="true"
+                    style="background:none; border:none; width:100%; display:flex; align-items:center; justify-content:space-between;">
+                    <span>Category</span>
+                    <span class="arrow ms-2"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                  <div class="collapse show" id="category-collapse">
+                    <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                      <li class="form-check"><label class="form-check-label">Mobile accessory</label></li>
+                      <li class="form-check"><label class="form-check-label">Electronics</label></li>
+                      <li class="form-check"><label class="form-check-label">Smart Phones</label></li>
+                      <li class="form-check"><label class="form-check-label">Modern tech</label></li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+              <hr>
+              <ul class="list-unstyled ps-0">
+                <li class="mb-1">
+
+                  <button class="filter-btn align-items-center rounded collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#brand-collapse" aria-expanded="true"
+                    style="background:none; border:none; width:100%; display:flex; align-items:center; justify-content:space-between;">
+                    <span>Brand</span>
+                    <span class="arrow ms-2"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+                  <div class="collapse show" id="brand-collapse">
+                    <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="brandCheck1">
+                        <label class="form-check-label" for="brandCheck1">Samsung</label>
+                      </li>
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="brandCheck2">
+                        <label class="form-check-label" for="brandCheck2">Apple</label>
+                      </li>
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="brandCheck3">
+                        <label class="form-check-label" for="brandCheck3">Huawei</label>
+                      </li>
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="brandCheck4">
+                        <label class="form-check-label" for="brandCheck4">Pocco</label>
+                      </li>
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="brandCheck5">
+                        <label class="form-check-label" for="brandCheck5">Lenovo</label>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+              <hr>
+              <ul class="list-unstyled ps-0">
+                <li class="mb-1">
+                  <button class="filter-btn align-items-center rounded collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#feature-collapse" aria-expanded="true"
+                    style="background:none; border:none; width:100%; display:flex; align-items:center; justify-content:space-between;">
+                    <span>Features</span>
+                    <span class="arrow ms-2"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+
+                  <div class="collapse show" id="feature-collapse">
+                    <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="f1">
+                        <label class="form-check-label" for="f1">Mettalic</label>
+                      </li>
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="f2">
+                        <label class="form-check-label" for="f2">Plastic cover</label>
+                      </li>
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="f3">
+                        <label class="form-check-label" for="f3">8GB Ram</label>
+                      </li>
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="f4">
+                        <label class="form-check-label" for="f4">Super power</label>
+                      </li>
+                      <li class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="f5">
+                        <label class="form-check-label" for="f5">Large memory</label>
+                      </li>
+                    </ul>
+
+                  </div>
+                </li>
+              </ul>
+
+              <hr>
+
+              <ul class="list-unstyled ps-0" style="max-width: 250px;">
+                <li class="mb-1">
+                  <button class="filter-btn align-items-center rounded collapsed" data-bs-toggle="collapse"
+                    data-bs-target="#price-collapse" aria-expanded="true"
+                    style="background:none; border:none; width:100%; display:flex; align-items:center; justify-content:space-between;">
+                    <span>Price</span>
+                    <span class="arrow ms-2"><i class="fas fa-chevron-down"></i></span>
+                  </button>
+
+                  <div class="collapse show p-2" id="price-collapse">
+                    <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+
+
+                      <li class="mb-3 text-center">
+                        <div class="range-slider">
+                          <input type="range" id="minRange" min="0" max="1000000" value="0">
+                          <input type="range" id="maxRange" min="0" max="1000000" value="999999">
+                          <div class="slider-track"></div>
+                        </div>
+                      </li>
+
+
+                      <li class="d-flex justify-content-between mb-3">
+                        <div class="me-2 text-center">
+                          <label class="fw-bold d-block">Min</label>
+                          <input type="number" id="minBox" class="form-control text-center" style="max-width:100px;"
+                            value="0">
+                        </div>
+                        <div class="text-center">
+                          <label class="fw-bold d-block">Max</label>
+                          <input type="number" id="maxBox" class="form-control text-center" style="max-width:100px;"
+                            value="999999">
+                        </div>
+                      </li>
+
+
+                      <li>
+                        <button class="btn w-100 border text-primary bg-white">Apply</button>
+                      </li>
+
+                    </ul>
+                  </div>
+
+                  <hr>
+
+                  <ul class="list-unstyled ps-0">
+                    <li class="mb-1">
+                      <button class="filter-btn align-items-center rounded collapsed" data-bs-toggle="collapse"
+                        data-bs-target="#condition-collapse" aria-expanded="true"
+                        style="background:none; border:none; width:100%; display:flex; align-items:center; justify-content:space-between;">
+                        <span>Condition</span>
+                        <span class="arrow ms-2"><i class="fas fa-chevron-down"></i></span>
+                      </button>
+                      <div class="collapse show" id="condition-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                          <li class="form-check">
+                            <input class="form-check-input" type="radio" name="condition" id="c1">
+                            <label class="form-check-label" for="c1">Any</label>
+                          </li>
+                          <li class="form-check">
+                            <input class="form-check-input" type="radio" name="condition" id="c2">
+                            <label class="form-check-label" for="c2">Refurbished</label>
+                          </li>
+                          <li class="form-check">
+                            <input class="form-check-input" type="radio" name="condition" id="c3">
+                            <label class="form-check-label" for="c3">Brand new</label>
+                          </li>
+                          <li class="form-check">
+                            <input class="form-check-input" type="radio" name="condition" id="c4">
+                            <label class="form-check-label" for="c4">Old items</label>
+                          </li>
+                        </ul>
+                      </div>
+                    </li>
+                  </ul>
+                  <hr>
+                  <ul class="list-unstyled ps-0">
+                    <li class="mb-1">
+                      <button class="filter-btn align-items-center rounded collapsed" data-bs-toggle="collapse"
+                        data-bs-target="#rating-collapse" aria-expanded="true"
+                        style="background:none; border:none; width:100%; display:flex; align-items:center; justify-content:space-between;">
+                        <span>Rating</span>
+                        <span class="arrow ms-2"><i class="fas fa-chevron-down"></i></span>
+                      </button>
+                      <div class="collapse show" id="rating-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+
+                          <li class="form-check">
+                            <input class="form-check-input" type="radio" name="rating" id="r0">
+                            <label class="form-check-label" for="r0">Any</label>
+                          </li>
+
+
+                          <li class="form-check">
+                            <input class="form-check-input" type="radio" name="rating" id="r5">
+                            <label class="form-check-label" for="r5">
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+
+                            </label>
+                          </li>
+
+
+                          <li class="form-check">
+                            <input class="form-check-input" type="radio" name="rating" id="r4">
+                            <label class="form-check-label" for="r4">
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star " style="color: #c7ccd7;"></i>
+
+                            </label>
+                          </li>
+
+
+                          <li class="form-check">
+                            <input class="form-check-input" type="radio" name="rating" id="r3">
+                            <label class="form-check-label" for="r3">
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star " style="color: #c7ccd7;"></i>
+                              <i class="fas fa-star " style="color: #c7ccd7;"></i>
+
+                            </label>
+                          </li>
+
+
+                          <li class="form-check">
+                            <input class="form-check-input" type="radio" name="rating" id="r2">
+                            <label class="form-check-label" for="r2">
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star text-warning"></i>
+                              <i class="fas fa-star " style="color: #c7ccd7;"></i>
+                              <i class="fas fa-star " style="color: #c7ccd7;"></i>
+                              <i class="fas fa-star " style="color: #c7ccd7;"></i>
+
+                            </label>
+                          </li>
+
+
+                        </ul>
+                      </div>
+                    </li>
+                  </ul>
+
+
+
+                </li>
+              </ul>
+    </section>
+
+
+    <section>
+      <div class="container py-4 border"
+        style="background-color: white; border-radius: 5px; margin-bottom: 20px; margin-right: 100px;">
+        <div class="topp-bar">
+          <p>
+            <strong id="product-count"></strong> items in <strong>Mobile accessory</strong>
+          </p>
+          <div class="filters">
+            <input type="checkbox" id="verifiedOnly">
+            <label for="verifiedOnly">Verified only</label>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+            </select>
+            <a href="./gridview.html"><img src="./images/btn-group1.jpg" alt=""></a>
+            <a href="./listview.html"><img src="./images/btn-group.jpg" alt=""></a>
+          </div>
+        </div>
+      </div>
+      <div id="product-list" class="products-grid">
+      </div>
+
+    </section>
+
+
+  </div>
+
+  <footer class="py-2 py-md-2 mt-0 ">
+    <div class="container py-4 py-md-5 px-4 px-md-3 text-body-secondary">
+      <div class="row">
+
+        <div class="col-lg-3 mb-3">
+          <a href="#" class="d-inline-flex align-items-center mb-2 text-decoration-none">
+            <img src="./images/logo-colored.png" alt="Brand Logo" style="width:130px; margin-right:8px;">
+          </a>
+          <p>Best information about the company goes here but now lorem ipsum is</p>
+          <div class="d-flex gap-3">
+            <a href="#"><img src="./images/facebook.png" alt="Facebook" style="width:24px;"></a>
+            <a href="#"><img src="./images/twitter.png" alt="Twitter" style="width:24px;"></a>
+            <a href="#"><img src="./images/linkedin.png" alt="LinkedIn" style="width:24px;"></a>
+            <a href="#"><img src="./images/instagram.png" alt="Instagram" style="width:24px;"></a>
+            <a href="#"><img src="./images/youtube.png" alt="YouTube" style="width:24px;"></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2 mb-3">
+          <h6 class="fw-bold text-dark">About</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">About Us</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Find store</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Categories</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Blogs</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2 mb-3">
+          <h6 class="fw-bold text-dark">Partnership</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">About Us</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Find store</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Categories</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Blogs</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2 mb-3">
+          <h6 class="fw-bold text-dark">Information</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Help Center</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Money Refund</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Shipping</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Contact us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2 mb-3">
+          <h6 class="fw-bold text-dark">For users</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Login</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Register</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">Settings</a></li>
+            <li><a href="#" class="text-decoration-none" style="color: #a4acbc;">My Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-1 mb-3">
+          <h6 class="fw-bold">Get app</h6>
+          <a href="#"><img src="./images/appstore.png" alt="App Store" style="width:110px; margin-bottom:8px;"></a>
+          <a href="#"><img src="./images/googleplay.png" alt="Google Play" style="width:110px;"></a>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="border-top pt-3 mt-4" style="background-color: #EFF2F4;">
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <p class="mb-0 px-5 pb-3 text-muted align-items-center">© 2023 Ecommerce.</p>
+        <div class="d-flex align-items-center mt-2 mt-sm-0 pb-3" style="padding-right: 50px;">
+          <img src="./images/i3.png" alt="US Flag" style="width:20px; margin-right:5px;">
+          <select style="border:none; background:transparent;">
+            <option>English</option>
+            <option>Español</option>
+          </select>
+        </div>
+      </div>
+    </div>
+        
+  </footer>
+
+
+  <script>
+
+    const products = [
+      {
+        id: 1,
+        title: "Canon Camera EOS 2000, Black 10x zoom",
+        price: 998,
+        oldPrice: 1128,
+        brand: "Canon",
+        features: ["Mettalic", "8GB Ram"],
+        rating: 4,
+        orders: 154,
+        image: "./images/image 33.jpg",
+        verified: true,
+
+        condition: "Brand new"
+      },
+      {
+        id: 2,
+        title: "Pocco Camera EOS 2000, Black 10x zoom",
+        price: 700,
+        oldPrice: 1128,
+        brand: "Pocco",
+        features: ["Plastic cover", "Large memory"],
+        rating: 4,
+        orders: 154,
+        image: "./images/image 23.png",
+        verified: false,
+
+        condition: "Refurbished"
+      },
+      {
+        id: 3,
+        title: "Huawei Camera EOS 2000, Grey 10x zoom",
+        price: 1000,
+        oldPrice: 1128,
+        brand: "Huawei",
+        features: ["Super power", "8GB Ram"],
+        rating: 5,
+        orders: 170,
+        image: "./images/image 34.png",
+        verified: true,
+
+        condition: "Old items"
+      },
+      {
+        id: 4,
+        title: "Samsung Camera EOS 2000, White 10x zoom",
+        price: 500,
+        oldPrice: 1128,
+        brand: "Samsung",
+        features: ["Mettalic", "8GB Ram"],
+        rating: 4,
+        orders: 154,
+        image: "./images/9.png",
+        verified: false,
+
+        condition: "Brand new"
+      },
+      {
+        id: 5,
+        title: "Lenovo Camera EOS 2000, White 10x zoom",
+        price: 900,
+        oldPrice: 1128,
+        brand: "Lenovo",
+        features: ["Plastic cover", "Large memory"],
+        rating: 4,
+        orders: 154,
+        image: "./images/image 28.png",
+        verified: true,
+
+        condition: "Refurbished"
+      },
+      {
+        id: 6,
+        title: "Apple Camera EOS 2000, Black 10x zoom",
+        price: 800,
+        oldPrice: 1128,
+        brand: "Apple",
+        features: ["Super power", "Large memory"],
+        rating: 5,
+        orders: 167,
+        image: "./images/image 29.png",
+        verified: true,
+
+        condition: "Brand new"
+      }
+    ];
+
+
+    function getCheckedBrands() {
+      return Array.from(document.querySelectorAll('input[id^="brandCheck"]:checked'))
+        .map(cb => cb.nextElementSibling.textContent.trim());
+    }
+
+    function getCheckedFeatures() {
+      return Array.from(document.querySelectorAll('input[id^="f"]:checked'))
+        .map(cb => cb.nextElementSibling.textContent.trim());
+    }
+
+    function getSelectedRating() {
+      const checked = document.querySelector('input[name="rating"]:checked');
+      if (!checked) return null;
+      return parseInt(checked.id.replace('r', ''));
+    }
+
+
+    function getSelectedCondition() {
+      const checked = document.querySelector('input[name="condition"]:checked');
+      if (!checked) return null;
+
+      return checked.nextElementSibling.textContent.trim();
+    }
+
+    function renderProducts(list) {
+      const container = document.getElementById('product-list');
+      document.getElementById('product-count').textContent = list.length;
+      if (list.length === 0) {
+        container.innerHTML = "<p>No products found.</p>";
+        return;
+      }
+      container.innerHTML = list.map(product => `
+    <div class="card product-card">
+      <img src="${product.image}" alt="${product.title}">
+      <div class="card-body">
+        <h6 class="card-title">${product.title}</h6>
+        <div class="d-flex align-items-center mb-2">
+          <span class="price">$${product.price.toFixed(2)}</span>
+          <span class="old-price">$${product.oldPrice.toFixed(2)}</span>
+        </div>
+        <div class="d-flex align-items-center text-muted mb-2">
+          <span class="rating me-2">
+            ${'<i class="fa-solid fa-star text-warning"></i>'.repeat(product.rating)}
+            ${'<i class="fa-solid fa-star" style="color: #D4CDC5;"></i>'.repeat(5 - product.rating)}
+          </span>
+          <span class="me-2" style="color: #f39c12;">${product.rating * 2}</span>
+          <span class="me-2">${product.orders} orders</span>
+          ${product.freeShipping ? '<span class="free-shipping">Free Shipping</span>' : ''}
+        </div>
+        <p class="card-text">Features: ${product.features.join(', ')}</p>
+        <a href="webdetail.html" class="text-primary small">View details</a>
+      </div>
+    
+    </div>
+  `).join('');
+    }
+
+
+
+
+    function filterProducts() {
+      let filtered = [...products];
+
+      const brands = getCheckedBrands();
+      if (brands.length) {
+        filtered = filtered.filter(p => brands.includes(p.brand));
+      }
+
+      const features = getCheckedFeatures();
+      if (features.length) {
+        filtered = filtered.filter(p => features.every(f => p.features.includes(f)));
+      }
+
+      const min = parseInt(document.getElementById('minBox').value) || 0;
+      const max = parseInt(document.getElementById('maxBox').value) || 999999;
+      filtered = filtered.filter(p => p.price >= min && p.price <= max);
+
+      const rating = getSelectedRating();
+      if (rating && rating > 0) {
+        filtered = filtered.filter(p => p.rating >= rating);
+      }
+
+      const condition = getSelectedCondition();
+      if (condition && condition !== "Any") {
+
+        filtered = filtered.filter(p => p.condition === condition);
+      }
+
+      if (document.getElementById('verifiedOnly').checked) {
+        filtered = filtered.filter(p => p.verified);
+      }
+
+      const sort = document.getElementById('sortSelect').value;
+      if (sort === "low") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "high") filtered.sort((a, b) => b.price - a.price);
+      renderProducts(filtered);
+    }
+
+
+    document.querySelectorAll('.filter-btn[data-bs-toggle="collapse"]').forEach(btn => {
+      const targetId = btn.getAttribute('data-bs-target');
+      const arrowIcon = btn.querySelector('.arrow i');
+      if (!arrowIcon) return;
+
+      const collapseEl = document.querySelector(targetId);
+
+      collapseEl.addEventListener('show.bs.collapse', function () {
+        arrowIcon.classList.remove('fa-chevron-down');
+        arrowIcon.classList.add('fa-chevron-up');
+      });
+      collapseEl.addEventListener('hide.bs.collapse', function () {
+        arrowIcon.classList.remove('fa-chevron-up');
+        arrowIcon.classList.add('fa-chevron-down');
+      });
+
+
+      if (collapseEl.classList.contains('show')) {
+        arrowIcon.classList.remove('fa-chevron-down');
+        arrowIcon.classList.add('fa-chevron-up');
+      } else {
+        arrowIcon.classList.remove('fa-chevron-up');
+        arrowIcon.classList.add('fa-chevron-down');
+      }
+    });
+
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('change', filterProducts);
+    });
+    document.getElementById('minBox').addEventListener('input', filterProducts);
+    document.getElementById('maxBox').addEventListener('input', filterProducts);
+
+
+    renderProducts(products);
+
+
+    const minRange = document.getElementById("minRange");
+    const maxRange = document.getElementById("maxRange");
+    const minBox = document.getElementById("minBox");
+    const maxBox = document.getElementById("maxBox");
+    const track = document.querySelector(".slider-track");
+
+    function updateTrack() {
+      let min = parseInt(minRange.value);
+      let max = parseInt(maxRange.value);
+      let percent1 = (min / minRange.max) * 100;
+      let percent2 = (max / maxRange.max) * 100;
+      track.style.background = `linear-gradient(
+  to right, 
+  #d6e4ff ${percent1}%, 
+  #007bff ${percent1}%, 
+  #007bff ${percent2}%, 
+  #d6e4ff ${percent2}%
+)`;
+      minBox.value = min;
+      maxBox.value = max;
+      filterProducts();
+    }
+    minRange.addEventListener("input", updateTrack);
+    maxRange.addEventListener("input", updateTrack);
+    minBox.addEventListener("input", function () {
+      minRange.value = minBox.value;
+      updateTrack();
+    });
+    maxBox.addEventListener("input", function () {
+      maxRange.value = maxBox.value;
+      updateTrack();
+    });
+    updateTrack();
+  </script>
+</body>
+
+</html>

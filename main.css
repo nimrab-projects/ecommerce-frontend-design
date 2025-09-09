@@ -1,0 +1,375 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+
+}
+
+.header {
+    border-bottom: 1px solid #e5e5e5;
+    padding: 10px 0;
+    background: #fff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo img {
+    width: 32px;
+    height: 32px;
+}
+
+.logo span {
+    font-size: 20px;
+    font-weight: bold;
+    color: #3b82f6;
+}
+
+.search-bar {
+    display: flex;
+    flex: 1;
+    max-width: 500px;
+    border: 1px solid #3b82f6;
+    border-radius: 6px;
+    overflow: hidden;
+    min-width: 200px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 8px 10px;
+    border: none;
+    outline: none;
+}
+
+.search-bar select {
+    border: none;
+    padding: 8px 10px;
+    border-left: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-bar button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.search-bar button:hover {
+    background: #2563eb;
+}
+
+.icons {
+    display: flex;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: gray;
+    text-align: center;
+}
+
+.icon img {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 4px;
+    object-fit: contain;
+}
+
+
+@media (max-width: 992px) {
+    .search-bar {
+        max-width: 350px;
+    }
+
+    .icons {
+        gap: 12px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+
+    .icons .profile,
+    .icons .message,
+    .icons .orders {
+        display: none;
+    }
+
+    .search-bar {
+        max-width: 100%;
+        flex: 1;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .logo span {
+        font-size: 16px;
+    }
+
+    .search-bar select {
+        display: none;
+    }
+
+    .search-bar button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+.fancy-navbar {
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fancy-navbar .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.fancy-navbar .nav-link:hover {
+    color: #ffdd57 !important;
+    transform: translateY(-2px);
+}
+
+.dropdown-menu {
+    min-width: 180px;
+}
+
+.dropdown-item:hover {
+    background: #f8f9fa;
+    color: #007bff !important;
+    border-radius: 5px;
+}
+
+
+.sidebar {
+    background: #fff;
+    border-right: 1px solid #ddd;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+}
+
+.sidebar a.active {
+    background-color: #e6f0ff;
+    font-weight: bold;
+}
+
+.main-banner {
+    overflow: hidden;
+
+}
+
+.banner-text {
+    z-index: 2;
+}
+
+.main-banner img {
+    max-width: 100%;
+    height: 450px;
+}
+
+.right-box {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.btn-orange {
+    background: orange;
+    color: #fff;
+}
+
+.btn-orange:hover {
+    background: darkorange;
+}
+
+.product-img {
+    max-height: 120px;
+    width: 400px;
+    object-fit: contain;
+}
+
+.border.rounded.p-3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.border.rounded.p-3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    /* Make it fill the column height */
+}
+
+.deals-subtitle {
+    font-size: 0.875rem;
+    /* smaller text */
+    color: #6c757d;
+    /* muted gray */
+    margin-top: 4px;
+    /* space below the title */
+    display: block;
+    /* ensure it sits on its own line */
+}
+
+.category-card {
+    border: 1px solid #ddd;
+    padding: 6px;
+    height: 128.5px;
+    /* half of left image height */
+    background-color: white;
+    position: relative;
+    /* for bottom-right image */
+    text-align: left;
+}
+
+.category-card img {
+    position: absolute;
+    /* bottom-right corner */
+    bottom: 6px;
+    right: 6px;
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+}
+
+.category-card p {
+    color: #f9eeee;
+    font-size: x-small;
+}
+
+.category-card h6 {
+    padding-top: 10px;
+}
+
+.bg-section {
+    /* background: linear-gradient(to right, rgba(107, 160, 240, 0.8), rgba(0, 102, 255, 0.4)),  */
+    background: linear-gradient(94.99deg, #2C7CF1 7.19%, rgba(0, 209, 255, 0.5) 89.49%),
+
+        url('./images/Mask\ group.png') center/cover no-repeat;
+    color: white;
+    padding: 50px 0;
+}
+
+.quote-box {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+
+}
+
+.form-control,
+.form-select {
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: #007bff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+    padding-left: 60px;
+}
+
+h5 {
+    font-weight: 600;
+}
+
+/* Make exactly 5 columns per row on large screens */
+.custom-col {
+    flex: 0 0 20%;
+    max-width: 20%;
+}
+
+@media (max-width: 992px) {
+    .custom-col {
+        flex: 0 0 33.3333%;
+        max-width: 33.3333%;
+    }
+}
+
+@media (max-width: 768px) {
+    .custom-col {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 576px) {
+    .custom-col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background-color: white;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0;
+}
+
+.desc {
+    font-size: 13px;
+    color: #4b5563;
+}
